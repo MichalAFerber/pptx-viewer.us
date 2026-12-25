@@ -5,6 +5,7 @@ import { chromium } from "playwright";
 import http from "node:http";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT) || 8099;
@@ -139,6 +140,18 @@ check("?name=: quotes and ampersands survive verbatim as text", await p5.evaluat
   return sub.textContent.includes(name);
 }, QUOTE_NAME));
 await p5.context().close();
+
+// -- opened from disk, as the README says: every script must load from index.html's
+// own folder, not from the site's root
+const pDisk = await browser.newContext().then((c) => c.newPage());
+hook(pDisk);
+await pDisk.goto(pathToFileURL(join(ROOT, "index.html")).href, { waitUntil: "load", timeout: 30000 });
+await pDisk.setInputFiles("#fileInput", FIXTURE_DECK);
+check("opened from disk: a chosen file is shown", await pDisk.waitForFunction(() => {
+  const n = document.querySelector(".slide");
+  return document.body.classList.contains("viewing") && n && /Hello/.test(n.textContent);
+}, null, { timeout: 10000 }).then(() => true, () => false));
+await pDisk.context().close();
 
 // -- fresh context with dark system scheme: must default dark
 const ctx2 = await browser.newContext({ colorScheme: "dark" });
