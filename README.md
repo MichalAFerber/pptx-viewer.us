@@ -24,7 +24,7 @@ accounts, no uploads. Everything runs locally in your browser.
 - 🧭 **Legacy notice** — the old binary `.ppt` has no reliable in-browser
   renderer, so it gets a clear "Save As → .pptx" note.
 - ☰ **Family menu** · 🫥 **auto-hiding header** · 🎨 **pick any background color**.
-- 🪶 **One file, no build** — `index.html` is self-contained and works offline,
+- 🪶 **No build** — `index.html` and `app.js` are self-contained and work offline,
   even from `file://`.
 - 📊 **Privacy-friendly analytics** — self-hosted, cookieless
   [Plausible](https://plausible.io/); your decks never leave your device.
@@ -37,8 +37,9 @@ accounts, no uploads. Everything runs locally in your browser.
 
 ## Quick start
 
-**Just open it.** Download [`index.html`](index.html), double-click it — no
-server, no build, no internet needed.
+**Just open it.** Download this repository (**Code → Download ZIP**), unzip it, and
+double-click `index.html` — no server, no build, no internet needed. Keep `app.js`
+beside `index.html`; the page needs both. Or serve the folder:
 
 ```sh
 python3 -m http.server 8080   # then open http://localhost:8080
@@ -53,7 +54,8 @@ domain **pptx-viewer.us** under the project's Custom domains tab.
 
 ## How it works
 
-Everything is in [`index.html`](index.html): a small OOXML reader (written for
+The page is in [`index.html`](index.html) and the app logic is in [`app.js`](app.js):
+a small OOXML reader (written for
 this project) walks `ppt/presentation.xml` for slide order and size, then each
 `ppt/slides/slideN.xml` for shapes — text runs and pictures with their
 `a:xfrm` offset/extent — and lays them out as absolutely-positioned boxes scaled
