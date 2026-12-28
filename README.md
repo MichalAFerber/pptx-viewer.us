@@ -78,7 +78,8 @@ media, master-slide backgrounds) are simplified or omitted.
 | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (subset, `fonts/`) | — | SIL OFL-1.1 |
 
 The OOXML slide reader is original to this project. The file-type icon is from
-[vscode-icons](https://github.com/vscode-icons/vscode-icons) (MIT). Analytics by
+[vscode-icons](https://github.com/vscode-icons/vscode-icons). It shows
+the Microsoft PowerPoint logo, a trademark of Microsoft. Analytics by
 [Plausible](https://plausible.io/).
 
 ## License
